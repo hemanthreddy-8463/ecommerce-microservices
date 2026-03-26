@@ -2,11 +2,11 @@ server:
    port: 8081
 
 spring:
-   application:
-      name: product-service
-   data:
-      mongodb:
-         uri: mongodb://mongodb:27017/productdb
+  application:
+    name: product-service
+  data:
+    mongodb:
+      uri: mongodb://mongo-db:27017/productdb
 
 eureka:
    client:
