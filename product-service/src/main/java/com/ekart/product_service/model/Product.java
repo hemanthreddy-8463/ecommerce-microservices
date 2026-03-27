@@ -16,6 +16,9 @@ public class Product {
     @Id
     private String id;
     private String name;
-    private double price;
     private String description;
+    private double price;
+    private String category;
+    private int stock;
+
 }

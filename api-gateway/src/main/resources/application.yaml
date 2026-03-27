@@ -1,23 +1,36 @@
 server:
-   port: 8080
+  port: 8080
 
 spring:
-   application:
-      name: api-gateway
-   cloud:
-      gateway:
-         routes:
-         -  id: product-service
-            uri: lb://PRODUCT-SERVICE
-            predicates:
-            - Path=/products/**
+  application:
+    name: api-gateway
 
-         -  id: order-service
-            uri: lb://ORDER-SERVICE
-            predicates:
+  cloud:
+    gateway:
+      routes:
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=0
+
+        - id: order-service
+          uri: lb://ORDER-SERVICE
+          predicates:
             - Path=/orders/**
+          filters:
+            - StripPrefix=0
 
 eureka:
-   client:
-      service-url:
-         defaultZone: http://service-registry:8761/eureka
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka
+
+llogging:
+   level:
+      root: INFO
+      org.springframework.cloud.gateway: DEBUG
+      reactor.netty: DEBUG
+      org.springframework.web: DEBUG
+      org.springframework.http.server.reactive: DEBUG
